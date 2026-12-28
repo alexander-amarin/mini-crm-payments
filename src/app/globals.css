@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-onest);
+  --color-paper: #f3f6f4;
+  --color-ink: #17332d;
+  --color-muted: #5b6f69;
+  --color-line: #d8e1dd;
+  --color-brand: #1d6b57;
+  --color-late: #b3401c;
+  --color-late-soft: #fbe9e1;
+}
+
+:root { color-scheme: light; }
+body { font-variant-numeric: tabular-nums; }
+button, summary, a { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-4 text-[15px] font-medium transition-colors disabled:cursor-wait disabled:opacity-60; }
+  .btn-primary { @apply bg-brand text-white hover:bg-ink; }
+  .btn-quiet { @apply border border-line bg-white text-ink hover:border-brand; }
+  .btn-danger { @apply bg-late text-white hover:bg-ink; }
+  /* 16px: інакше iPhone збільшує сторінку при введенні */
+  .field { @apply min-h-11 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-base text-ink; }
+  .card { @apply rounded-xl border border-line bg-white; }
+}
